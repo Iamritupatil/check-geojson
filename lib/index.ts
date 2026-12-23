@@ -248,7 +248,7 @@ export const scavenge = (
   // If everything was fine, return.
   if (!issues.length) return { result, rejected: [] };
   // If there were errors but it's a featurecollection, sift
-  if (result.type === 'FeatureCollection') {
+  if (result.type === 'FeatureCollection' && Array.isArray(result.features)) {
     return {
       result: {
         ...result,
